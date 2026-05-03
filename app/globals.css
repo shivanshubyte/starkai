@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #020203;
+  --accent-cyan: #00FFFF;
+  --accent-indigo: #6366f1;
+}
+
+body {
+  background-color: var(--background);
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  font-style: italic;
+}
+
+.glass-card {
+  border-radius: 1.5rem;
+  background-color: rgba(255,255,255,0.01);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.glow-button {
+  box-shadow: 0 0 50px rgba(0,255,255,0.1);
+  transition: all 300ms;
+}
+
+.audit-outline-button {
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 500ms;
+}
+
+.pulse-cyan {
+  box-shadow: 0 0 15px rgba(0,255,255,0.5);
+}
+
+.thin-border {
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}

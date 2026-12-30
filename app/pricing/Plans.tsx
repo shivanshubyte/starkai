@@ -25,7 +25,7 @@ function Price({ plan, annual }: { plan: Plan; annual: boolean }) {
   );
 }
 
-export default function Plans() {
+export default function Plans({ direct }: { direct: boolean }) {
   const [annual, setAnnual] = useState(false);
   return (
     <section className={s.plans} id="plans" data-frame>
@@ -44,8 +44,8 @@ export default function Plans() {
             <div className={s.sheet}>
               <Price plan={plan} annual={annual} />
               <p className={s.about}>{plan.about}</p>
-              {!plan.price ? <Ask plan={plan.name} className={h.primary}>Request Governance Audit</Ask>
-                : plan.price.monthly ? <Ask plan={plan.name} className={h.run}>Request 14-day trial</Ask>
+              {!plan.price ? <Ask plan={plan.name} direct={direct} className={h.primary}>Request Governance Audit</Ask>
+                : plan.price.monthly ? <Ask plan={plan.name} direct={direct} className={h.run}>Request 14-day trial</Ask>
                 : <Link className={h.run} href="/">Start free</Link>}
               <ul>
                 {plan.features.map(f => <li key={f.name}><Mark today={f.today} /><div><b>{f.name}</b><span>{f.detail}</span></div></li>)}

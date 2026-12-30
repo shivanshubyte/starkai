@@ -65,6 +65,10 @@ It doesn't find names, home addresses or numbers written as words. It can misrea
 | `app/pricing` | The plans. Nothing is on sale yet; ticks show what works today |
 | `app/_home/scene.ts` | The WebGL2 scene |
 
+## Plan requests
+
+The form on the pricing page goes to StarkAI's own inbox. To let the site send it, add an API key from [Resend](https://resend.com) to the hosting settings as `RESEND_API_KEY` and deploy again. The Resend account must belong to the inbox in `app/pricing/request.ts`. Without a key, the form opens an email that is already written, and the visitor presses send.
+
 ## Run it
 
 ```bash

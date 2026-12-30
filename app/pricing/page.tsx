@@ -12,6 +12,7 @@ import Plans from './Plans';
 import { HIPAA, money, SHIELD } from './data';
 import s from './pricing.module.css';
 import Questions from './Questions';
+import { INBOX } from './request';
 import Speed from './Speed';
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 // Every figure on this page is either a plan price, counted from the code when the page is built, or linked to its source.
 const years = Math.floor(HIPAA.most / SHIELD);
 const rules = new Set([...REGIONS.flatMap(r => Object.values(RULES[r]).map(x => x.name)), ...REGIONS.flatMap(r => POLICIES[r].map(x => x.name))]).size;
+const direct = !!process.env.RESEND_API_KEY; // set in the hosting settings; see the README
 const passed = CASES.filter(c => detect(c.text).map(f => f.what).join() === c.want.join()).length;
 
 const FACTS: [React.ReactNode, string][] = [
@@ -81,7 +83,7 @@ export default function Pricing() {
           </figure>
         </section>
 
-        <Plans />
+        <Plans direct={direct} />
 
         <section className={`${h.books} ${s.compare}`} id="compare" data-frame>
           <h2>What you’re comparing against</h2>
@@ -114,9 +116,9 @@ export default function Pricing() {
         <p className={s.last}>Start free. Upgrade when you’re ready. Catch the problem before it becomes a fine.</p>
         <div className={h.actions}>
           <Link className={h.primary} href="/">Start for free</Link>
-          <Ask plan="Sovereign" className={h.quiet}>Request Governance Audit</Ask>
+          <Ask plan="Sovereign" direct={direct} className={h.quiet}>Request Governance Audit</Ask>
         </div>
-        <p>No credit card. The 14-day trial and paid plans are planned, not on sale. Not legal advice. <Link href="/">Back to the audit</Link></p>
+        <p>No credit card. The 14-day trial and paid plans are planned, not on sale. Not legal advice. Write to <a href={`mailto:${INBOX}`}>{INBOX}</a> or go <Link href="/">back to the audit</Link>.</p>
       </footer>
     </div>
   );

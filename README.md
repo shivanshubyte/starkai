@@ -4,6 +4,8 @@
 
 Everything runs in your browser. Files are never uploaded.
 
+**Try it: [starkai-gules.vercel.app](https://starkai-gules.vercel.app)**
+
 ![StarkAI after an audit: five leaks blacked out in a document](app/opengraph-image.png)
 
 ## What it does

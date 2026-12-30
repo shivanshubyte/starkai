@@ -51,6 +51,8 @@ const RULES: Rule[] = [
   { kind: 'contact', what: 'Phone number', find: /(?<![\d+-])(?:\+91[ -]?[6-9]\d{4}[ -]?\d{5}|[6-9]\d{4} ?\d{5}|\+44 ?\d{4} ?\d{6}|\+44 ?\d{2} ?\d{4} ?\d{4}|\+1[ -.]?\(?\d{3}\)?[ -.]?\d{3}[ -.]?\d{4}|\(\d{3}\) ?\d{3}-\d{4})(?![\d-])/g },
 ];
 
+export const PATTERNS = RULES.length;
+
 // The same length as the original, so the page does not jump. Only the last few characters of long numbers stay.
 export function mask(kind: Kind, value: string): string {
   const keep = kind === 'cvv' || kind === 'secret' || kind === 'contact' ? 0 : value.replace(/[\s-]/g, '').length >= 12 ? 4 : 2;

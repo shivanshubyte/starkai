@@ -1,8 +1,8 @@
 # StarkAI
 
-**Catch what your AI leaks.** Drop in a file or paste a chat. StarkAI finds card numbers, IDs and passwords, blacks them out, and shows which rule each one may break in India, the UK and the US.
+**Catch what your AI leaks.** StarkAI is a compliance check for what a team gives to AI. Drop in a file or paste a chat. It blacks out card numbers, IDs and passwords, and shows which rule each one may break in India, the UK and the US. If you turn it on, a language model on your own computer also reads for meaning: inside information, patient details, misleading promises.
 
-Everything runs in your browser. Files are never uploaded.
+Everything runs on your machine. Files are never uploaded, and nothing trains an AI.
 
 **Try it: [starkai-gules.vercel.app](https://starkai-gules.vercel.app)**
 
@@ -23,9 +23,32 @@ Everything runs in your browser. Files are never uploaded.
 | Matched by shape | PAN, Social Security and National Insurance numbers, access keys, private keys, emails, phone numbers |
 | Read from the words around it | Passwords, card security codes, bank accounts |
 
+## Read for meaning with a local model
+
+Some broken rules have no pattern. "Our bond pays a guaranteed 12 percent" holds no card number, but it breaks the FCA's rule on fair promotions. For these, StarkAI can ask a model running in [Ollama](https://ollama.com) on your own computer. It is off until you turn it on.
+
+```bash
+ollama pull llama3
+git clone https://github.com/shivanshubyte/starkai && cd starkai
+npm install && npm run dev
+```
+
+Open http://localhost:3000 and turn on **Read for meaning too**. Ollama refuses other web pages by default, so the check can't start from the public site by itself. Turning it off frees the memory straight away.
+
+It checks 12 rules, four for each region, in `app/lib/policies.ts`. The model gives one verdict per paragraph and points to a sentence by number, so every quote comes from your text and is never written by the model. Numbers the pattern check has found are hidden from it.
+
+**How good is it?** `npm run test:model` runs 24 messages written after the prompt was finished, 12 that break a rule and 12 that don't:
+
+| Model | Caught | Named the right rule | False alarms | Typical message, M2 Mac |
+| --- | --- | --- | --- | --- |
+| Llama 3 8B | 12 of 12 | 11 of 12 | 3 of 12 | 4 seconds |
+| Qwen 3.5 9B | 12 of 12 | 12 of 12 | 1 of 12 | 10 seconds |
+
+This is a small test that we wrote ourselves, so expect worse on real messages. It reads the first 12,000 characters and marks one rule per paragraph.
+
 ## What it can't do
 
-It doesn't find names, home addresses, health details or numbers written as words. It can misread handwriting and blurry photos, and it doesn't read audio or video. A clean result means none of these patterns were found, not that you are compliant. This is not legal advice.
+It doesn't find names, home addresses or numbers written as words. It can misread handwriting and blurry photos, and it doesn't read audio or video. The local model can be wrong in both directions. A clean result means nothing was found, not that you are compliant. This is not legal advice.
 
 ## How it is built
 
@@ -37,7 +60,9 @@ It doesn't find names, home addresses, health details or numbers written as word
 | --- | --- |
 | `app/lib/detect.ts` | The detectors and check-digit sums |
 | `app/lib/extract.ts`, `app/lib/office.ts` | Turning files into text |
-| `app/lib/rules.ts` | The rules, each with a link to its source |
+| `app/lib/rules.ts` | The rules for each kind of leak, with a link to its source |
+| `app/lib/policies.ts`, `app/lib/judge.ts` | The rules about meaning, and the local model that reads for them |
+| `app/pricing` | The plans. Nothing is on sale yet; ticks show what works today |
 | `app/_home/scene.ts` | The WebGL2 scene |
 
 ## Run it
@@ -46,6 +71,7 @@ It doesn't find names, home addresses, health details or numbers written as word
 npm install
 npm run dev     # http://localhost:3000
 npm test        # needs Node 22.18 or newer
+npm run test:model   # needs Ollama
 ```
 
 The people in the samples are made up, and the numbers are published test numbers.

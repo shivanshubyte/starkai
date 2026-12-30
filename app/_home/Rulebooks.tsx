@@ -47,7 +47,7 @@ export default function Rulebooks() {
   useEffect(() => { sent.current = performance.now(); }, [kind, live]);
 
   useEffect(() => {
-    const el = canvas.current!, box = map.current!, g = el.getContext('2d')!;
+    const el = canvas.current!, box = map.current!, row = keys.current!, g = el.getContext('2d')!;
     const still = calm();
     const dots: [number, number][] = [];
     LAND.rows.forEach((hex, r) => { for (let c = 0; c < LAND.cols; c++) if (parseInt(hex[c >> 2], 16) & (8 >> (c & 3))) dots.push([c, r]); });
@@ -73,7 +73,7 @@ export default function Rulebooks() {
       }
       side = (w - LAND.cols * step) / 2;
       big = w < 700 ? 2 : 1; // small screens get fewer, larger dots
-      up = keys.current!.offsetHeight + 18; // the canvas also covers the keys, so a signal can start at one
+      up = row.offsetHeight + 18; // the canvas also covers the keys, so a signal can start at one
       el.style.top = `${-up}px`;
       el.style.height = `${h + up}px`;
       for (const c of [el, base]) { c.width = w * ratio; c.height = (h + (c === el ? up : 0)) * ratio; c.getContext('2d')!.setTransform(ratio, 0, 0, ratio, 0, c === el ? up * ratio : 0); }
@@ -108,7 +108,7 @@ export default function Rulebooks() {
       }
 
       // The signal: from the chosen leak, to each country, down to its screen
-      const key = keys.current?.querySelector('[aria-pressed=true]')?.getBoundingClientRect(), at = box.getBoundingClientRect();
+      const key = row.querySelector('[aria-pressed=true]')?.getBoundingClientRect(), at = box.getBoundingClientRect();
       const x0 = key ? key.left + key.width / 2 - at.left : w / 2, y0 = key ? key.bottom - at.top : 0;
       const wide = innerWidth > 960;
       spots.forEach(([x1, y1], i) => {
@@ -154,14 +154,13 @@ export default function Rulebooks() {
     const redraw = () => { if (!frame) frame = requestAnimationFrame(draw); };
 
     size();
-    const grow = new ResizeObserver(() => { if (box.clientWidth !== w || (innerWidth > 960 && box.clientHeight !== h) || keys.current!.offsetHeight + 18 !== up) { size(); redraw(); } });
+    const grow = new ResizeObserver(() => { if (box.clientWidth !== w || (innerWidth > 960 && box.clientHeight !== h) || row.offsetHeight + 18 !== up) { size(); redraw(); } });
     grow.observe(box);
     const watch = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) redraw(); });
     watch.observe(box);
     const begin = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setLive(true); begin.disconnect(); } }, { threshold: 0.45 });
     begin.observe(box);
     const click = () => requestAnimationFrame(redraw);
-    const row = keys.current!;
     row.addEventListener('click', click);
     return () => { cancelAnimationFrame(frame); grow.disconnect(); watch.disconnect(); begin.disconnect(); row.removeEventListener('click', click); };
   }, []);

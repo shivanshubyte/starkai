@@ -1,4 +1,5 @@
 import { detect } from '../lib/detect';
+import { SCORE } from '../lib/score';
 import { CASES } from '../../tests/cases';
 import Marked from './Marked';
 import s from './home.module.css';
@@ -7,6 +8,7 @@ const METHODS = [
   ['Proven with maths', 'Card numbers, Aadhaar and IBANs. Each has a check digit, so we do the sum.'],
   ['Matched by shape', 'PANs, Social Security and NI numbers, access keys, emails and phones.'],
   ['Read from the words around it', 'Passwords, card security codes and bank accounts.'],
+  ['Read for meaning, if you turn it on', `${SCORE.model} on your own computer caught ${SCORE.caught} of ${SCORE.bad} messages it had never seen, with ${SCORE.alarms} false alarms in ${SCORE.fine} harmless ones.`],
 ];
 
 // Every line here is run through the real detector when the page is built.
@@ -36,7 +38,7 @@ export default function Proof() {
           {METHODS.map(([name, text]) => <div key={name}><h3>{name}</h3><p>{text}</p></div>)}
           <div className={s.limits}>
             <h3>What it can’t do yet</h3>
-            <p>Names, addresses, health details, audio and video. It can misread handwriting. A clean sheet means none of these patterns were found, not that you are compliant.</p>
+            <p>Names, addresses, audio and video. It can misread handwriting, and the model can be wrong. A clean sheet means nothing was found, not that you are compliant.</p>
           </div>
         </div>
       </div>

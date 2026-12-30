@@ -27,7 +27,7 @@ export async function auditParts(parts: Part[], pause: () => Promise<void> = asy
 }
 
 // What the sheet shows for a file: all of a short one, or the lines with leaks from a long one, so the result fits on one screen.
-export function preview(parts: Part[], findings: Located[], rows = 12): string {
+export function preview(parts: Part[], findings: Pick<Located, 'part' | 'start' | 'end'>[], rows = 12): string {
   const all = parts.map(p => p.text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()).filter(Boolean);
   const height = all.reduce((n, t) => n + 1 + t.split('\n').reduce((m, l) => m + 1 + Math.floor(l.length / 50), 0), 0);
   if (height <= rows) return all.join('\n\n');

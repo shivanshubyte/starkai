@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import Link from 'next/link';
 import Audit from './_home/Audit';
 import { LOG } from './_home/log';
 import Proof from './_home/Proof';
@@ -14,10 +15,11 @@ export default function Home() {
       <header className={s.top}>
         <a href="#top" className={s.logo}>StarkAI</a>
         <nav aria-label="Main">
-          <a href="#record">Record</a>
-          <a href="#rules">Rulebooks</a>
+          <a href="#record" data-wide>Record</a>
+          <a href="#rules" data-wide>Rulebooks</a>
           <a href="#how">How it works</a>
-          <a href="#tests">Tests</a>
+          <a href="#tests" data-mid>Tests</a>
+          <Link href="/pricing">Pricing</Link>
         </nav>
       </header>
       <main>
@@ -28,7 +30,7 @@ export default function Home() {
       </main>
       <footer className={s.end} data-frame>
         <h2>Check it before you send it.</h2>
-        <a className={s.primary} href="#top">Run an audit</a>
+        <div className={s.actions}><a className={s.primary} href="#top">Run an audit</a><Link className={s.quiet} href="/pricing">See plans and pricing</Link></div>
         <p>Not legal advice. The people in the samples are made up and the numbers are published test numbers. <a href="https://github.com/shivanshubyte/starkai" target="_blank" rel="noreferrer">See the code on GitHub</a></p>
       </footer>
     </div>

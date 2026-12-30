@@ -1,21 +1,28 @@
 {
-  "name": "dashboard",
+  "name": "starkai",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/readers.mjs",
+    "prebuild": "node scripts/readers.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.2",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "fflate": "^0.8.4",
     "framer-motion": "^12.38.0",
+    "lenis": "^1.3.32",
     "lucide-react": "^1.7.0",
-    "next": "15.2.4",
+    "next": "^15.5.31",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^3.8.1"
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -23,9 +30,14 @@
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.27",
     "eslint": "^9",
-    "eslint-config-next": "15.2.4",
+    "eslint-config-next": "^15.5.31",
     "postcss": "^8.5.9",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
   }
 }

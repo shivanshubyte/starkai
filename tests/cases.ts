@@ -1,0 +1,28 @@
+// What the audit must find, and what it must leave alone. The page shows how many of these pass, worked out when it is built.
+// Every value is a published test number or made up.
+export const CASES: { text: string; want: string[]; why: string }[] = [
+  { text: 'Card 4111 1111 1111 1111 and CVV 737 in the log', want: ['Card number', 'Card security code'], why: 'a card with its code' },
+  { text: 'Paid with 5555-5555-5555-4444.', want: ['Card number'], why: 'a card written with dashes' },
+  { text: 'amex 378282246310005', want: ['Card number'], why: 'a 15-digit card' },
+  { text: 'Order 4111 1111 1111 1112 has shipped', want: [], why: '16 digits that fail the card check' },
+  { text: 'Reference 0000000000000000', want: [], why: 'all zeros' },
+  { text: 'Aadhaar 9999 4105 7058', want: ['Aadhaar number'], why: 'the UIDAI test number' },
+  { text: 'Ticket 9999 4105 7059', want: [], why: '12 digits that fail the Aadhaar check' },
+  { text: 'PAN ABCPN1234F sent to the chatbot', want: ['PAN'], why: 'a personal PAN' },
+  { text: 'Model ABCDE1234F is in stock', want: [], why: 'PAN shape with an impossible fourth letter' },
+  { text: 'SSN 219-09-9999', want: ['Social Security number'], why: 'a US number' },
+  { text: 'Part 000-12-3456 and 666-12-3456', want: [], why: 'number ranges never issued' },
+  { text: 'NI number AB 12 34 56 C', want: ['National Insurance number'], why: 'a UK number' },
+  { text: 'IBAN GB82 WEST 1234 5698 7654 32', want: ['IBAN'], why: 'a valid IBAN' },
+  { text: 'Code GB83 WEST 1234 5698 7654 32', want: [], why: 'an IBAN that fails its check' },
+  { text: 'Pay into account number 50100234567890', want: ['Bank account'], why: 'a bank account named as one' },
+  { text: 'Our account has 1200 users', want: [], why: 'the word account alone' },
+  { text: 'The password is Monsoon@2026.', want: ['Password'], why: 'a password in a sentence' },
+  { text: 'We do not share data. No password is stored.', want: [], why: 'talking about passwords, not leaking one' },
+  { text: 'Your password is required to continue', want: [], why: 'a normal instruction' },
+  { text: 'key AKIAIOSFODNN7EXAMPLE', want: ['Access key'], why: 'the example key from the AWS docs' },
+  { text: 'Ask m.nair@example.com or +91 98765 43210', want: ['Email address', 'Phone number'], why: 'contact details' },
+  { text: 'Meeting on 2026-12-30 at 10:30 in room 4021', want: [], why: 'dates, times and room numbers' },
+  { text: 'We collect user emails for marketing', want: [], why: 'a sentence with no personal data in it' },
+  { text: 'Revenue grew from 48,50,000 to 61,20,000 rupees', want: [], why: 'amounts of money' },
+];

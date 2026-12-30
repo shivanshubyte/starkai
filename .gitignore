@@ -141,3 +141,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Copied from node_modules by scripts/readers.mjs
+public/readers
+next-env.d.ts
